@@ -45,4 +45,4 @@ Files and caveats are in [`ground-truth/`](ground-truth/README.md).
 
 [`s0-detector/`](s0-detector/README.md) holds the native PowerShell utility (`Invoke-S0Detector.ps1`) that reads the event log and the SRUM database, assigns SRUM rows to S0 episodes, compares them with the baseline and writes a Suspicious Activity Report.
 
-It has not been run on Windows yet. Run `s0-detector\tests\Test-Parity.ps1` against the collected snapshot first; it checks the tool against the results the Python pipeline already produced.
+It has been checked against the Python pipeline on the collected snapshot: `s0-detector\tests\Test-Parity.ps1` passes (same 23 episodes, same SRUM rows and CPU totals, native and CSV readers agree). Its detection results on the simulated runs have not been generated yet.

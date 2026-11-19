@@ -2,7 +2,7 @@
 
 A native PowerShell utility that looks for unusual activity during Windows Modern Standby (S0). It correlates Kernel-Power Event 506/507 with the SRUM database and compares each process against the baseline in [`../baseline-of-normalization`](../baseline-of-normalization/README.md). It needs no third-party tools: SRUDB.dat is read through the built-in `esent.dll`.
 
-> **Status: written but not yet run on Windows.** There was no PowerShell in the environment where this was written. The SRUM table names, column names, timestamp and name decoding were checked against your real SRUDB.dat with a Python reader, and the event-log logic is a port of `build_episodes.py`, but the script itself has not been executed. Run `tests\Test-Parity.ps1` first (see below) and fix anything it reports before relying on the output.
+> **Status: verified against the Python pipeline on the project snapshot (Windows PowerShell 5.1).** `tests\Test-Parity.ps1` passes all checks: 23 episodes identical to the Python results, 9,987 aggregated SRUM rows (9,888 inside S0) and the same total CPU cycles, from both the SrumECmd CSV reader and the native `esent.dll` reader. The live mode (`-Live`) and the scoring against the ground-truth log have not been run yet.
 
 ## What it does
 
@@ -63,7 +63,7 @@ A row's score is the sum. 3 or more is High, 2 is Medium, 1 is Low.
 .\tests\Test-Parity.ps1 -SnapshotDir D:\BCIT_Bach_Sem4\Gradproject\Nov2\FinalFinalSnapshot\FinalSnapshot
 ```
 
-Expected from the Python results: 23 episodes with identical start, end, effective end, segment count and end reason; 9,888 SRUM rows inside episodes with 91,617,205,409,788 total CPU cycles. The test runs both the CSV reader and the native `esent.dll` reader, and checks they agree.
+Expected from the Python results (all pass): 23 episodes with identical start, end, effective end, segment count and end reason; 9,888 SRUM rows inside episodes with 91,617,205,409,788 total CPU cycles. The test runs both the CSV reader and the native `esent.dll` reader, and checks they agree.
 
 ## Limitations
 
