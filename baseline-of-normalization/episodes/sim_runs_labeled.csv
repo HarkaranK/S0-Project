@@ -1,0 +1,13 @@
+run_id,start_utc,end_utc,duration_s,cpu_burn_s,host,pid,episode_id,start_location,relation,secs_after_wake,overlap_s0_s,overlap_awake_gap_s,throttled_by_S0,overlapped_segments,overlapped_folder_types,folder_label_check
+R01,2026-10-28 21:01:39,2026-10-28 21:02:09,30.09,30.0,powershell,18020,E021,in_awake_gap,entirely_in_awake_gap,2.9,0,30.1,no,,none,no_S0_overlap
+R02,2026-10-28 23:25:16,2026-10-28 23:41:26,969.95,45.0,powershell,10072,E021,in_awake_gap,starts_in_gap_spills_into_S0,4.1,933.7,36.2,yes,S114,FilelessSim,tagged_FilelessSim
+R03,2026-10-29 01:21:33,2026-10-29 01:23:36,122.18,45.0,powershell,20160,E021,in_awake_gap,starts_in_gap_spills_into_S0,5.0,91.4,30.8,no,S115,FilelessSim,tagged_FilelessSim
+R04,2026-10-29 05:16:36,2026-10-29 05:22:11,335.36,45.0,powershell,1676,E021,in_awake_gap,starts_in_gap_spills_into_S0,4.9,307.9,27.4,yes,S116,FilelessSim,tagged_FilelessSim
+R05,2026-10-29 10:13:05,2026-10-29 10:15:57,172.37,45.0,powershell,19156,E021,inside_S0_segment,inside_S0,7.2,172.4,0,yes,S117,Baseline,NOT_TAGGED_overlaps_Baseline
+R06,2026-10-29 22:23:05,2026-10-29 22:23:50,45.16,45.0,powershell,13260,E021,in_awake_gap,starts_in_gap_spills_into_S0,4.1,19.8,25.3,no,S122,FilelessSim,tagged_FilelessSim
+R07,2026-10-30 02:18:38,2026-10-30 02:22:02,204.07,45.0,powershell,6624,E021,inside_S0_segment,inside_S0,5.1,204.1,0,yes,S124,no_folder,NOT_TAGGED_overlaps_no_folder
+R08,2026-10-30 10:13:39,2026-10-30 10:17:36,236.62,125.0,powershell,14764,E021,inside_S0_segment,inside_S0,5.4,236.6,0,no,S126,Baseline,NOT_TAGGED_overlaps_Baseline
+R09,2026-10-31 07:25:51,2026-10-31 07:29:30,219.24,125.0,powershell,6240,E021,in_awake_gap,starts_in_gap_spills_into_S0,9.3,208.9,10.3,no,S128,FilelessSim,tagged_FilelessSim
+R10,2026-10-31 21:51:57,2026-10-31 21:55:20,202.87,125.0,powershell,13228,E021,in_awake_gap,starts_in_gap_spills_into_S0,7.2,189.3,13.6,no,S134,FilelessSim,tagged_FilelessSim
+R11,2026-11-01 02:49:29,2026-11-01 02:50:00,30.13,30.0,powershell,7628,E021,inside_S0_segment,inside_S0,3.3,30.1,0,no,S135,Baseline,NOT_TAGGED_overlaps_Baseline
+R12,2026-11-01 10:04:46,2026-11-01 10:05:53,67.17,67.0,powershell,18800,E021,inside_S0_segment,inside_S0,2.9,67.2,0,no,S139,no_folder,NOT_TAGGED_overlaps_no_folder

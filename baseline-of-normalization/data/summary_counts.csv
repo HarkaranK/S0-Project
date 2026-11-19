@@ -1,0 +1,12 @@
+,value
+arui_rows_raw,10901
+arui_rows_aggregated,9987
+arui_assigned,9888
+arui_baseline_pool_rows,6773
+pool_episodes,16
+pool_batches,58
+pool_processes,254
+net_rows_raw,3012
+net_pool_rows,1923
+contamination_rows,1468
+contamination_ps_rows,11

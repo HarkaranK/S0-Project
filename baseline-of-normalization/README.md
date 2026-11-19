@@ -49,3 +49,20 @@ The question was whether raw SRUM values need to be normalized by exposure time,
 ## What the baseline did and did not give us
 
 The baseline is complete, but detectors built on it do not yet separate the simulated attacks from normal activity. The best SRUM batch feature reaches about 18% recall at a 10% false positive rate. See the detection analysis for details.
+
+## Files in this folder
+
+| path | what |
+|---|---|
+| `scripts/build_episodes.py` | builds S0 episodes from Kernel-Power 506/507 events (re-run with `--gap N`) |
+| `scripts/build_features.py` | builds the baseline pool, per-process profiles and batch features |
+| `episodes/` | episodes, segments, awake gaps, anomalies, simulated-run labels, gap-threshold sensitivity |
+| `data/process_baseline_profile.csv` | the per-process baseline (appearance rates, median/p95/p99/max) |
+| `data/network_baseline_profile.csv` | network baseline per process |
+| `data/batch_features.csv`, `process_by_episode.csv`, `summary_counts.csv` | batch-level features and counts |
+| `data/arui_rows.csv`, `network_rows.csv` | every SRUM row with episode and baseline-pool labels (`baseline_pool` = normal) |
+| `*/README_source.md` | the original READMEs from the Nov2 working folders |
+
+The scripts read the raw `SRUDB.dat`, `System.evtx` and SrumECmd output from the original `Nov2` folder (`FinalFinalSnapshot`), which is not in this repo, so they cannot be re-run from here without that data. The CSVs are the outputs.
+
+Note: process paths in the data contain the local Windows username.

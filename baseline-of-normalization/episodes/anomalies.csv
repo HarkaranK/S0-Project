@@ -1,0 +1,13 @@
+record_id,time_utc,type,detail
+2853,2026-10-13 06:59:23,506_while_open,506 at 2026-10-13 06:56:07 (rid 2758) never got a 507; segment closed at 2026-10-13 06:59:06 = first clean_shutdown evidence (end time is an estimate)
+3069,2026-10-13 07:01:54,506_while_open,506 at 2026-10-13 07:01:26 (rid 2949) never got a 507; segment closed at 2026-10-13 07:01:49 = first clean_shutdown evidence (end time is an estimate)
+3197,2026-10-13 07:02:33,506_while_open,506 at 2026-10-13 07:01:54 (rid 3069) never got a 507; segment closed at 2026-10-13 07:02:02 = first clean_shutdown evidence (end time is an estimate)
+3342,2026-10-13 13:12:56,506_while_open,506 at 2026-10-13 11:02:54 (rid 3213) never got a 507; segment closed at 2026-10-13 13:08:02 = first unclean_reboot evidence (end time is an estimate)
+3716,2026-10-14 09:03:06,506_while_open,506 at 2026-10-14 09:01:02 (rid 3622) never got a 507; segment closed at 2026-10-14 09:02:40 = first clean_shutdown evidence (end time is an estimate)
+3910,2026-10-14 09:04:33,506_while_open,506 at 2026-10-14 09:03:06 (rid 3716) never got a 507; segment closed at 2026-10-14 09:04:06 = first clean_shutdown evidence (end time is an estimate)
+4038,2026-10-14 09:05:03,506_while_open,506 at 2026-10-14 09:04:33 (rid 3910) never got a 507; segment closed at 2026-10-14 09:04:36 = first clean_shutdown evidence (end time is an estimate)
+4185,2026-10-14 19:33:17,506_while_open,506 at 2026-10-14 13:08:50 (rid 4065) never got a 507; segment closed at 2026-10-14 19:28:04 = first unclean_reboot evidence (end time is an estimate)
+4321,2026-10-15 11:29:24,506_while_open,506 at 2026-10-15 10:24:05 (rid 4202) never got a 507; segment closed at 2026-10-15 11:24:12 = first unclean_reboot evidence (end time is an estimate)
+4870,2026-10-20 05:15:40,506_while_open,506 at 2026-10-19 18:34:28 (rid 4602) never got a 507; segment closed at 2026-10-20 05:09:47 = first unclean_reboot evidence (end time is an estimate)
+5011,2026-10-21 05:43:42,506_while_open,506 at 2026-10-20 10:22:54 (rid 4879) never got a 507; segment closed at 2026-10-21 05:38:29 = first unclean_reboot evidence (end time is an estimate)
+6279,2026-11-03 01:42:56,506_while_open,506 at 2026-11-02 10:20:09 (rid 6129) never got a 507; segment closed at 2026-11-03 01:37:43 = first unclean_reboot evidence (end time is an estimate)
