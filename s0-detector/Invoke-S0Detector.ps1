@@ -32,6 +32,7 @@ param(
     [string]$SrumCsvDir,
     [switch]$Live,
     [string]$BaselineProfile,
+    [string]$NetworkBaselineProfile,
     [string]$GroundTruthLog,
     [string]$OutputDir,
     [int]$GapSeconds = 120,
@@ -44,6 +45,7 @@ $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot
 if (-not $here) { $here = Split-Path -Parent $MyInvocation.MyCommand.Path }
 if (-not $BaselineProfile) { $BaselineProfile = Join-Path $here '..\baseline-of-normalization\data\process_baseline_profile.csv' }
+if (-not $NetworkBaselineProfile) { $NetworkBaselineProfile = Join-Path (Split-Path -Parent $BaselineProfile) 'network_baseline_profile.csv' }
 if (-not $OutputDir) { $OutputDir = Join-Path (Get-Location).Path 'S0Report' }
 $inv = [Globalization.CultureInfo]::InvariantCulture
 $ToolVersion = '0.1.0'
@@ -530,12 +532,21 @@ function Import-Baseline([string]$path) {
     return $d
 }
 
+function Import-NetBaseline([string]$path) {
+    if (-not (Test-Path -LiteralPath $path)) { throw "Network baseline profile not found: $path" }
+    $d = @{}
+    foreach ($r in (Import-Csv -LiteralPath $path)) {
+        $d[$r.proc_key] = [pscustomobject]@{ SentMax = ConvertTo-Num $r.sent_max; RecvMax = ConvertTo-Num $r.recv_max }
+    }
+    return $d
+}
+
 function Add-Flag($row, [string]$flag, [int]$weight) {
     $row.Flags = @($row.Flags) + $flag
     $row.Score += $weight
 }
 
-function Test-Rows($arui, $net, $profile) {
+function Test-Rows($arui, $net, $profile, $netProfile) {
     foreach ($r in $arui) {
         if ($null -eq $r.EpisodeId -or $r.ClockAmb) { continue }
         if (-not $profile.ContainsKey($r.Key)) {
@@ -550,14 +561,12 @@ function Test-Rows($arui, $net, $profile) {
     foreach ($r in $net) {
         if ($null -eq $r.EpisodeId -or $r.ClockAmb -or $r.NullExe) { continue }
         $total = $r.Sent + $r.Recv
-        if (-not $profile.ContainsKey($r.Key)) {
+        if (-not $netProfile.ContainsKey($r.Key)) {
             if ($total -ge $MinNetBytes) { Add-Flag $r 'NET_NOVEL_PROCESS' 2 }
             continue
         }
-        $p = $profile[$r.Key]
-        if ($null -eq $p.NetBatches) {
-            if ($total -ge $MinNetBytes) { Add-Flag $r 'NET_NOT_IN_BASELINE' 1 }
-        } elseif (($null -ne $p.SentMax -and $r.Sent -gt $p.SentMax) -or ($null -ne $p.RecvMax -and $r.Recv -gt $p.RecvMax)) {
+        $p = $netProfile[$r.Key]
+        if (($null -ne $p.SentMax -and $r.Sent -gt $p.SentMax) -or ($null -ne $p.RecvMax -and $r.Recv -gt $p.RecvMax)) {
             Add-Flag $r 'NET_OVER_BASELINE_MAX' 2
         }
     }
@@ -599,7 +608,8 @@ Write-Host ("      {0} aggregated app rows, {1} inside S0 episodes" -f $arui.Cou
 
 Write-Host "[4/5] Comparing with the baseline"
 $profile = Import-Baseline $BaselineProfile
-Test-Rows $arui $net $profile
+$netProfile = Import-NetBaseline $NetworkBaselineProfile
+Test-Rows $arui $net $profile $netProfile
 
 Write-Host "[5/5] Writing outputs to $OutputDir"
 # network rows joined to app rows by (stamp, process)
@@ -718,7 +728,7 @@ $nHigh = @($flagged | Where-Object { $_.severity -eq 'High' }).Count
 $nMed = @($flagged | Where-Object { $_.severity -eq 'Medium' }).Count
 $nLow = @($flagged | Where-Object { $_.severity -eq 'Low' }).Count
 $sb.Add("| flagged rows (High / Medium / Low) | $nHigh / $nMed / $nLow |")
-$sb.Add("| baseline profile | $(Split-Path -Leaf $BaselineProfile) ($($profile.Count) processes) |")
+$sb.Add("| baseline profiles | $(Split-Path -Leaf $BaselineProfile) ($($profile.Count) processes), $(Split-Path -Leaf $NetworkBaselineProfile) ($($netProfile.Count) network entries) |")
 if ($ep.ClockFix) { $sb.Add("| clock correction found | rows between $(Format-Utc $ep.BogMin) and $(Format-Utc $ep.BogMax) UTC excluded |") }
 $sb.Add('')
 $sb.Add('## Top flagged rows'); $sb.Add('')
@@ -736,7 +746,7 @@ $sb.Add('| episode | start (UTC) | end (UTC) | hours | ended by | SRUM rows |');
 foreach ($e in $epRows) { $sb.Add("| $($e.episode_id) | $($e.start_utc) | $($e.end_utc) | $($e.duration_h) | $($e.ended_by) | $($e.srum_rows) |") }
 $sb.Add('')
 $sb.Add('## How to read this report'); $sb.Add('')
-$sb.Add('- Score: NOVEL process = 2, CPU above baseline max = 2, CPU above baseline p99 = 1, disk above baseline max = 1, network above baseline max = 2, network by a process with no network baseline = 1. Rows are summed per process and flush stamp.')
+$sb.Add('- Score: NOVEL process = 2, CPU above baseline max = 2, CPU above baseline p99 = 1, disk above baseline max = 1, network above its network-baseline max = 2, network use of at least $MinNetBytes bytes by a process with no network baseline = 2. Rows are summed per process and flush stamp.')
 $sb.Add('- SRUM writes one aggregate per process per flush, and flushes are hours apart. Activity lasting seconds or minutes may not exceed the baseline, so an empty report does not prove that nothing ran during S0.')
 $sb.Add('- Rows listed here are leads for an investigator, not verdicts. Confirm with other artifacts (memory, EDR, PowerShell logs).')
 $sb | Set-Content -LiteralPath (Join-Path $OutputDir 'suspicious_activity_report.md') -Encoding UTF8

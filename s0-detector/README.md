@@ -28,7 +28,7 @@ A native PowerShell utility that looks for unusual activity during Windows Moder
 .\Invoke-S0Detector.ps1 ... -GroundTruthLog ..\ground-truth\ground_truth_log.csv
 ```
 
-Parameters: `-BaselineProfile` (default `..\baseline-of-normalization\data\process_baseline_profile.csv`), `-GapSeconds` (120), `-SrumLagMinutes` (15), `-MinNetBytes` (10240).
+Parameters: `-BaselineProfile` (default `..\baseline-of-normalization\data\process_baseline_profile.csv`), `-NetworkBaselineProfile` (default `network_baseline_profile.csv` beside it), `-GapSeconds` (120), `-SrumLagMinutes` (15), `-MinNetBytes` (10240).
 
 The inputs are never modified.
 
@@ -49,9 +49,8 @@ The inputs are never modified.
 | `CPU_OVER_BASELINE_MAX` | 2 | CPU cycles above the baseline maximum for that process |
 | `CPU_OVER_P99` | 1 | above the baseline 99th percentile only |
 | `DISK_OVER_BASELINE_MAX` | 1 | bytes read and written above the baseline maximum |
-| `NET_OVER_BASELINE_MAX` | 2 | bytes sent or received above the baseline maximum |
-| `NET_NOVEL_PROCESS` | 2 | network use by a process not in the baseline |
-| `NET_NOT_IN_BASELINE` | 1 | network use by a process that never used the network in the baseline |
+| `NET_OVER_BASELINE_MAX` | 2 | bytes sent or received above that process's maximum in the network baseline |
+| `NET_NOVEL_PROCESS` | 2 | network use of at least `-MinNetBytes` by a process not in the network baseline |
 
 A row's score is the sum. 3 or more is High, 2 is Medium, 1 is Low.
 
