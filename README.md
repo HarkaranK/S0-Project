@@ -6,6 +6,10 @@ BCIT FSCT-8611 Graduation Project, Harkaran Kang.
 
 Research question: to what extent can correlating SRUM per-process energy and network metrics with Kernel-Power Event ID 507 power state transitions reliably identify unauthorized fileless execution during Windows 11 Modern Standby (S0)?
 
+## Data collection
+
+[`data-collection/`](data-collection/README.md) holds the PowerShell scripts that collected every S0 session (95 sessions: 83 baseline, 12 with the simulated runs) and `session_index.csv`. A scheduled task fires on each Kernel-Power Event 507 and runs `collect_session.ps1`, which saves the System event log, a copy of `SRUDB.dat` parsed with SrumECmd, the Sleep Study report and power settings, then hashes everything. Three more scripts (listener, arming script, harness) produced the 12 simulated runs. The raw captures are not in the repository.
+
 ## Baseline of normalization
 
 The first project task is a baseline of normal S0 behaviour: what a clean Windows 11 machine does while in Modern Standby. New S0 activity is later compared against this profile.
@@ -45,4 +49,8 @@ Files and caveats are in [`ground-truth/`](ground-truth/README.md).
 
 [`s0-detector/`](s0-detector/README.md) holds the native PowerShell utility (`Invoke-S0Detector.ps1`) that reads the event log and the SRUM database, assigns SRUM rows to S0 episodes, compares them with the baseline and writes a Suspicious Activity Report.
 
-It has been checked against the Python pipeline on the collected snapshot: `s0-detector\tests\Test-Parity.ps1` passes (same 23 episodes, same SRUM rows and CPU totals, native and CSV readers agree). Its detection results on the simulated runs have not been generated yet.
+It has been checked against the Python pipeline on the collected snapshot: `s0-detector\tests\Test-Parity.ps1` passes (same 23 episodes, same SRUM rows and CPU totals, native and CSV readers agree). Its results on the simulated runs are in the write-up below.
+
+## Results and conclusion
+
+[`docs/results-and-conclusion.md`](docs/results-and-conclusion.md) is the write-up. Short answer: SRUM batch features plus Event 506/507 timing did not reliably detect the 12 simulated runs (best single feature 18% recall at a 10% false positive rate, against the 90% target), the timing signals fell to chance once confounds were controlled, and the utility works as a lead generator, not a reliable detector.
