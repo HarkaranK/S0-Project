@@ -65,7 +65,8 @@ function ConvertTo-Num([object]$s) {
     return $null
 }
 
-$script:KeyCache = @{}
+# case-sensitive on purpose: paths that differ only by case are separate rows in the Python pipeline
+$script:KeyCache = New-Object 'System.Collections.Generic.Dictionary[string,object]'
 function Get-ProcKey([string]$exe) {
     if ([string]::IsNullOrEmpty($exe)) { return [pscustomobject]@{ Path = ''; Key = ''; Base = '' } }
     if ($script:KeyCache.ContainsKey($exe)) { return $script:KeyCache[$exe] }
@@ -429,7 +430,7 @@ function Get-S0Episodes($pe, [int]$gap) {
 # module 2: SRUM rows -> aggregated rows, assigned to episodes
 # ----------------------------------------------------------------------------------------------
 function Group-Arui($rows) {
-    $map = @{}
+    $map = New-Object 'System.Collections.Generic.Dictionary[string,object]'
     $order = New-Object System.Collections.Generic.List[object]
     foreach ($r in $rows) {
         $k = Get-ProcKey $r.Exe
@@ -460,7 +461,7 @@ function Group-Arui($rows) {
 }
 
 function Group-Net($rows) {
-    $map = @{}
+    $map = New-Object 'System.Collections.Generic.Dictionary[string,object]'
     $order = New-Object System.Collections.Generic.List[object]
     foreach ($r in $rows) {
         $k = Get-ProcKey $r.Exe
