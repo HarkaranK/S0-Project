@@ -355,7 +355,17 @@ function Read-PowerEvents([string]$path) {
             }
         }
     }
-    return [pscustomobject]@{ Recs = $recs; ClockFix = $clockFix }
+    $bogMin = $null; $bogMax = $null
+    if ($clockFix) {
+        # the window has to come from every event before the correction, not only the power events loaded above
+        $xp = "*[System[EventRecordID < $($clockFix.Rid)]]"
+        if ($path) { $before = @(Get-WinEvent -Path $path -FilterXPath $xp -ErrorAction SilentlyContinue) }
+        else { $before = @(Get-WinEvent -LogName System -FilterXPath $xp -ErrorAction SilentlyContinue) }
+        $lim = $clockFix.New.AddHours(1)
+        $fut = @($before | ForEach-Object { $_.TimeCreated.ToUniversalTime() } | Where-Object { $_ -gt $lim } | Sort-Object)
+        if ($fut.Count -gt 0) { $bogMin = $fut[0]; $bogMax = $fut[$fut.Count - 1] }
+    }
+    return [pscustomobject]@{ Recs = $recs; ClockFix = $clockFix; BogMin = $bogMin; BogMax = $bogMax }
 }
 
 function Find-EndEvidence($recs, [int64]$r0, [int64]$r1) {
@@ -390,15 +400,9 @@ function Get-S0Episodes($pe, [int]$gap) {
             }
         }
     }
-    $fixRid = $null; $bogMin = $null; $bogMax = $null
-    if ($pe.ClockFix) {
-        $fixRid = $pe.ClockFix.Rid
-        $fut = @($recs | Where-Object { $_.Rid -lt $fixRid -and $_.T -gt $pe.ClockFix.New.AddHours(1) })
-        if ($fut.Count -gt 0) {
-            $bogMin = ($fut | Measure-Object -Property T -Minimum).Minimum
-            $bogMax = ($fut | Measure-Object -Property T -Maximum).Maximum
-        }
-    }
+    $fixRid = $null
+    if ($pe.ClockFix) { $fixRid = $pe.ClockFix.Rid }
+    $bogMin = $pe.BogMin; $bogMax = $pe.BogMax
     $valid = @($segs | Where-Object { ($null -eq $fixRid -or $_.RidStart -ge $fixRid) -and $_.End -ge $_.Start } | Sort-Object Start)
 
     $eps = New-Object System.Collections.Generic.List[object]
@@ -667,21 +671,35 @@ if ($GroundTruthLog) {
         $tk = ([datetime]::ParseExact($r.ts_utc, 'yyyy-MM-dd HH:mm:ss', $inv)).Ticks
         if (-not $batchMax.ContainsKey($tk) -or $batchMax[$tk] -lt $r.score) { $batchMax[$tk] = [int]$r.score }
     }
-    $tp = 0; $fn = 0; $fp = 0; $tn = 0
+    $nAtk = 0; $nOth = 0; $atk2 = 0; $atk3 = 0; $oth2 = 0; $oth3 = 0
     foreach ($k in $batchMax.Keys) {
-        $hit = ($batchMax[$k] -ge 2)
-        if ($labelled.ContainsKey($k)) { if ($hit) { $tp++ } else { $fn++ } } else { if ($hit) { $fp++ } else { $tn++ } }
+        $v = $batchMax[$k]
+        if ($labelled.ContainsKey($k)) {
+            $nAtk++
+            if ($v -ge 2) { $atk2++ }
+            if ($v -ge 3) { $atk3++ }
+        } else {
+            $nOth++
+            if ($v -ge 2) { $oth2++ }
+            if ($v -ge 3) { $oth3++ }
+        }
     }
-    $rec = 'n/a'; if (($tp + $fn) -gt 0) { $rec = '{0:P0}' -f ($tp / ($tp + $fn)) }
-    $fpr = 'n/a'; if (($fp + $tn) -gt 0) { $fpr = '{0:P0}' -f ($fp / ($fp + $tn)) }
+    $psRows = 0; $psFlagged = 0
+    foreach ($r in $timeline) {
+        $tk = ([datetime]::ParseExact($r.ts_utc, 'yyyy-MM-dd HH:mm:ss', $inv)).Ticks
+        if ($labelled.ContainsKey($tk) -and $r.process -eq 'powershell.exe') {
+            $psRows++
+            if ([int]$r.score -gt 0) { $psFlagged++ }
+        }
+    }
     $evalLines = @(
         '## Evaluation against the ground-truth log', '',
-        "A batch is a set of SRUM rows sharing one flush stamp. A batch is 'detected' when its highest row score is 2 or more (Medium or High).", '',
-        '| | batches |', '|---|---|',
-        "| attack batches detected (TP) | $tp |", "| attack batches missed (FN) | $fn |",
-        "| other batches flagged (FP) | $fp |", "| other batches not flagged (TN) | $tn |",
-        "| recall | $rec |", "| false positive rate | $fpr |", '',
-        '> If the baseline profile was built from this same capture, the false positive rate is in-sample and optimistic.', ''
+        'A batch is a set of SRUM rows sharing one flush stamp. Attack batches are those whose interval overlaps a simulated run.', '',
+        '| batch score at least | attack batches flagged | other batches flagged |', '|---|---|---|',
+        "| 2 (Medium or High) | $atk2 of $nAtk | $oth2 of $nOth |",
+        "| 3 (High) | $atk3 of $nAtk | $oth3 of $nOth |", '',
+        "Rows of powershell.exe inside attack batches: $psFlagged of $psRows flagged.", '',
+        '> Read with care. Other batches include batches the baseline never saw (episodes left out of it, such as the first flush after the clock correction), so they are not a clean false-positive measure. Batches that were part of the baseline score too low by construction (in-sample). The validated figure is the leave-one-batch-out analysis done in Python: best recall about 18% at a 10% false positive rate.', ''
     )
 }
 

@@ -69,7 +69,8 @@ Expected from the Python results (all pass): 23 episodes with identical start, e
 
 - SRUM saves one aggregate per process per flush, and flushes are 0 to 5 hours apart. The detection analysis found that short runs usually do not stand out against the baseline (best recall about 18% at 10% false positives). A clean report is not evidence that nothing ran. See `../baseline-of-normalization/README.md`.
 - The baseline is small (58 batches), and `powershell.exe` appears in almost every batch, so it is hard to flag.
-- If the profile was built from the same capture you analyse, the false positive rate is optimistic (in-sample).
+- If the profile was built from the same capture you analyse, scores for batches that were in the baseline are too low by construction (in-sample), while batches the baseline never saw (for example the first flush after the clock correction) score high. The built-in ground-truth table is therefore illustrative, not a false-positive rate.
+- First run on the project snapshot: attack batches (where the baseline was not trained on them) scored Medium or higher in 11 of 11 cases, but so did most other batches the baseline never saw, and the `powershell.exe` rows of the simulated runs were not flagged in any attack batch. The flags came from other processes in those batches. This matches the Python finding that SRUM batch statistics do not isolate the payload.
 - The live mode (`-Live`) needs an elevated prompt and VSS, and has not been tested.
 
 ## Notes on the proposal
