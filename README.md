@@ -40,3 +40,9 @@ The "attacks" are 12 PowerShell runs launched by a wake-timer harness between 28
 Only 5 of the 12 runs started inside S0. The other 7 started in the short awake gap after a wake and then spilled into S0 (or, for R01, never left it), which matters for any detector based on awake gaps. All runs used `powershell.exe`.
 
 Files and caveats are in [`ground-truth/`](ground-truth/README.md).
+
+## PowerShell utility
+
+[`s0-detector/`](s0-detector/README.md) holds the native PowerShell utility (`Invoke-S0Detector.ps1`) that reads the event log and the SRUM database, assigns SRUM rows to S0 episodes, compares them with the baseline and writes a Suspicious Activity Report.
+
+It has not been run on Windows yet. Run `s0-detector\tests\Test-Parity.ps1` against the collected snapshot first; it checks the tool against the results the Python pipeline already produced.
