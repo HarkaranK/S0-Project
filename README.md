@@ -17,3 +17,26 @@ The first project task is a baseline of normal S0 behaviour: what a clean Window
 - **Main limitation:** the pool is small, and `powershell.exe` appears in almost every batch.
 
 Full details, method and limitations are in [`baseline-of-normalization/`](baseline-of-normalization/README.md).
+
+## Simulated attacks (ground truth)
+
+The "attacks" are 12 PowerShell runs launched by a wake-timer harness between 28 Oct and 1 Nov 2026, all inside one S0 episode (E021). Each run burns CPU for a set time and makes a network attempt (all succeeded). Their exact start and end times are the labels used to separate attack batches from the baseline.
+
+| Run | Start (UTC) | Duration (s) | CPU burn (s) | Where it ran |
+|---|---|---|---|---|
+| R01 | 2026-10-28 21:01:39 | 30 | 30 | Awake gap only |
+| R02 | 2026-10-28 23:25:16 | 970 | 45 | Starts awake, spills into S0 |
+| R03 | 2026-10-29 01:21:33 | 122 | 45 | Starts awake, spills into S0 |
+| R04 | 2026-10-29 05:16:36 | 335 | 45 | Starts awake, spills into S0 |
+| R05 | 2026-10-29 10:13:05 | 172 | 45 | Inside S0 |
+| R06 | 2026-10-29 22:23:05 | 45 | 45 | Starts awake, spills into S0 |
+| R07 | 2026-10-30 02:18:38 | 204 | 45 | Inside S0 |
+| R08 | 2026-10-30 10:13:39 | 237 | 125 | Inside S0 |
+| R09 | 2026-10-31 07:25:51 | 219 | 125 | Starts awake, spills into S0 |
+| R10 | 2026-10-31 21:51:57 | 203 | 125 | Starts awake, spills into S0 |
+| R11 | 2026-11-01 02:49:29 | 30 | 30 | Inside S0 |
+| R12 | 2026-11-01 10:04:46 | 67 | 67 | Inside S0 |
+
+Only 5 of the 12 runs started inside S0. The other 7 started in the short awake gap after a wake and then spilled into S0 (or, for R01, never left it), which matters for any detector based on awake gaps. All runs used `powershell.exe`.
+
+Files and caveats are in [`ground-truth/`](ground-truth/README.md).
