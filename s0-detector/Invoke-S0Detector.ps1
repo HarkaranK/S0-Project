@@ -31,15 +31,20 @@ param(
     [string]$SrumPath,
     [string]$SrumCsvDir,
     [switch]$Live,
-    [string]$BaselineProfile = (Join-Path $PSScriptRoot '..\baseline-of-normalization\data\process_baseline_profile.csv'),
+    [string]$BaselineProfile,
     [string]$GroundTruthLog,
-    [string]$OutputDir = (Join-Path (Get-Location).Path 'S0Report'),
+    [string]$OutputDir,
     [int]$GapSeconds = 120,
     [int]$SrumLagMinutes = 15,
     [double]$MinNetBytes = 10240
 )
 
 $ErrorActionPreference = 'Stop'
+# $PSScriptRoot is empty inside param() defaults on some Windows PowerShell 5.1 setups, so resolve paths here
+$here = $PSScriptRoot
+if (-not $here) { $here = Split-Path -Parent $MyInvocation.MyCommand.Path }
+if (-not $BaselineProfile) { $BaselineProfile = Join-Path $here '..\baseline-of-normalization\data\process_baseline_profile.csv' }
+if (-not $OutputDir) { $OutputDir = Join-Path (Get-Location).Path 'S0Report' }
 $inv = [Globalization.CultureInfo]::InvariantCulture
 $ToolVersion = '0.1.0'
 

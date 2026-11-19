@@ -16,11 +16,15 @@
 #>
 param(
     [Parameter(Mandatory)][string]$SnapshotDir,
-    [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot | Split-Path -Parent),
+    [string]$RepoRoot,
     [switch]$SkipNative
 )
 $ErrorActionPreference = 'Stop'
-$tool = Join-Path (Split-Path -Parent $PSScriptRoot) 'Invoke-S0Detector.ps1'
+$here = $PSScriptRoot
+if (-not $here) { $here = Split-Path -Parent $MyInvocation.MyCommand.Path }
+$detectorDir = Split-Path -Parent $here
+if (-not $RepoRoot) { $RepoRoot = Split-Path -Parent $detectorDir }
+$tool = Join-Path $detectorDir 'Invoke-S0Detector.ps1'
 $evtx = Join-Path $SnapshotDir 'System.evtx'
 $srumDb = Join-Path $SnapshotDir 'SRUDB.dat'
 $srumCsv = Join-Path $SnapshotDir 'srum_output'
