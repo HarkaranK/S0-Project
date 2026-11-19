@@ -621,10 +621,11 @@ foreach ($r in ($arui | Where-Object { $null -ne $_.EpisodeId } | Sort-Object Ts
     })
 }
 # network rows with no matching app row still deserve a look if flagged
+$appIdx = @{}
+foreach ($a in $arui) { $ak = '{0}|{1}' -f $a.Ts.Ticks, $a.Key; $appIdx[$ak] = $true }
 foreach ($n in ($net | Where-Object { $null -ne $_.EpisodeId -and $_.Score -gt 0 })) {
-    $hasApp = $false
-    foreach ($t in @($arui | Where-Object { $_.Ts -eq $n.Ts -and $_.Key -eq $n.Key })) { $hasApp = $true }
-    if (-not $hasApp) {
+    $nk2 = '{0}|{1}' -f $n.Ts.Ticks, $n.Key
+    if (-not $appIdx.ContainsKey($nk2)) {
         $timeline.Add([pscustomobject][ordered]@{
             ts_utc = Format-Utc $n.Ts; episode_id = $n.EpisodeId; process = $n.Base; path = $n.Path; user_id = $n.UserId
             cycles_total = ''; bytes_rw_total = ''; net_sent = [int64]$n.Sent; net_recv = [int64]$n.Recv
