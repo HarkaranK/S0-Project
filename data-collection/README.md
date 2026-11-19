@@ -1,6 +1,6 @@
 # Data collection
 
-This folder holds the scripts that collected every S0 session in this project, plus the index of what they collected. The raw captures themselves (about 4.4 GB of `SRUDB.dat`, `System.evtx` and SrumECmd output) are not in the repository.
+This folder holds the scripts that collected every S0 session in this project, plus the index of what they collected. A zipped sample of the raw captures is in [`../raw-data/`](../raw-data/README.md); the full set of per-session captures (about 4.4 GB) is not in the repository.
 
 Everything was collected on one Windows 11 laptop, from 12 October to 2 November 2026.
 
@@ -55,4 +55,4 @@ When the machine goes back to S0 and later wakes, the collector captures the ses
 - **Loopback only.** The harness never leaves the machine. SRUM probably does not record loopback traffic, which is one reason the simulated runs left no network rows (see [`../docs/results-and-conclusion.md`](../docs/results-and-conclusion.md)).
 - **Collection gaps.** The collector missed about 21 short sessions, and the laptop clock was about 15 hours fast before 2026-10-12 03:03:33 UTC; both are handled in the baseline.
 - **Repair method.** The collector repairs its copy with `esentutl /p`, which can discard damaged pages. The detector utility instead uses soft recovery (`esentutl /r`) on a temporary copy.
-- **Raw data not included.** `SRUDB.dat` and event logs can hold process names, file paths and account names from a personal machine, so only the derived CSVs in `baseline-of-normalization/` and `ground-truth/` are published.
+- **Raw data.** Only the final snapshot is published (see [`../raw-data/`](../raw-data/README.md)). It contains test-machine process names, paths and the account name, which was judged fine for this test laptop.

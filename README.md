@@ -8,7 +8,7 @@ Research question: to what extent can correlating SRUM per-process energy and ne
 
 ## Data collection
 
-[`data-collection/`](data-collection/README.md) holds the PowerShell scripts that collected every S0 session (95 sessions: 83 baseline, 12 with the simulated runs) and `session_index.csv`. A scheduled task fires on each Kernel-Power Event 507 and runs `collect_session.ps1`, which saves the System event log, a copy of `SRUDB.dat` parsed with SrumECmd, the Sleep Study report and power settings, then hashes everything. Three more scripts (listener, arming script, harness) produced the 12 simulated runs. The raw captures are not in the repository.
+[`data-collection/`](data-collection/README.md) holds the PowerShell scripts that collected every S0 session (95 sessions: 83 baseline, 12 with the simulated runs) and `session_index.csv`. A scheduled task fires on each Kernel-Power Event 507 and runs `collect_session.ps1`, which saves the System event log, a copy of `SRUDB.dat` parsed with SrumECmd, the Sleep Study report and power settings, then hashes everything. Three more scripts (listener, arming script, harness) produced the 12 simulated runs. A zipped final snapshot of the raw data is in [`raw-data/`](raw-data/README.md).
 
 ## Baseline of normalization
 
