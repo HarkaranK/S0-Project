@@ -1,0 +1,128 @@
+time_utc,run,event,detail
+2026-10-28 20:28:27,R01,S0 enter (506),S112
+2026-10-28 21:01:36,R01,S0 exit (507),S112
+2026-10-28 21:01:36,R01,App Timeline powershell.exe row,26.9s
+2026-10-28 21:01:39,R01,run_start (ground truth),"30s CPU burn, in_awake_gap"
+2026-10-28 21:02:00,R01,App Timeline powershell.exe row,23.2s
+2026-10-28 21:02:09,R01,run_end (ground truth),
+2026-10-28 21:02:43,R01,S0 enter (506),S113
+2026-10-28 21:02:44,R01,App Timeline powershell.exe row,44.1s
+2026-10-28 23:25:12,R01,S0 exit (507),S113
+2026-10-29 01:23:00,R01,SRUM flush (aggregate written),covers 5.1h; runs R01;R02;R03; FLAGGED
+2026-10-28 21:02:43,R02,S0 enter (506),S113
+2026-10-28 23:25:12,R02,S0 exit (507),S113
+2026-10-28 23:25:12,R02,App Timeline powershell.exe row,211.1s
+2026-10-28 23:25:13,R02,App Timeline powershell.exe row,0.6s
+2026-10-28 23:25:16,R02,run_start (ground truth),"45s CPU burn, in_awake_gap"
+2026-10-28 23:25:52,R02,S0 enter (506),S114
+2026-10-28 23:25:52,R02,App Timeline powershell.exe row,39.9s
+2026-10-28 23:25:52,R02,App Timeline powershell.exe row,0.0s
+2026-10-28 23:41:26,R02,run_end (ground truth),
+2026-10-29 01:21:28,R02,S0 exit (507),S114
+2026-10-29 01:23:00,R02,SRUM flush (aggregate written),covers 5.1h; runs R01;R02;R03; FLAGGED
+2026-10-28 23:25:52,R03,S0 enter (506),S114
+2026-10-29 01:21:28,R03,S0 exit (507),S114
+2026-10-29 01:21:29,R03,App Timeline powershell.exe row,242.0s
+2026-10-29 01:21:33,R03,run_start (ground truth),"45s CPU burn, in_awake_gap"
+2026-10-29 01:22:00,R03,App Timeline powershell.exe row,30.3s
+2026-10-29 01:22:04,R03,S0 enter (506),S115
+2026-10-29 01:22:04,R03,App Timeline powershell.exe row,4.7s
+2026-10-29 01:23:00,R03,App Timeline powershell.exe row,9.1s
+2026-10-29 01:23:00,R03,SRUM flush (aggregate written),covers 5.1h; runs R01;R02;R03; FLAGGED
+2026-10-29 01:23:36,R03,run_end (ground truth),
+2026-10-29 05:16:31,R03,S0 exit (507),S115
+2026-10-29 01:22:04,R04,S0 enter (506),S115
+2026-10-29 05:16:31,R04,S0 exit (507),S115
+2026-10-29 05:16:31,R04,App Timeline powershell.exe row,181.7s
+2026-10-29 05:16:31,R04,App Timeline powershell.exe row,0.2s
+2026-10-29 05:16:36,R04,run_start (ground truth),"45s CPU burn, in_awake_gap"
+2026-10-29 05:17:00,R04,App Timeline powershell.exe row,28.5s
+2026-10-29 05:17:03,R04,S0 enter (506),S116
+2026-10-29 05:17:03,R04,App Timeline powershell.exe row,3.9s
+2026-10-29 05:18:00,R04,SRUM flush (aggregate written),covers 3.9h; runs R03;R04; not flagged
+2026-10-29 05:22:11,R04,run_end (ground truth),
+2026-10-29 10:12:58,R04,S0 exit (507),S116
+2026-10-29 05:17:03,R05,S0 enter (506),S116
+2026-10-29 10:12:58,R05,S0 exit (507),S116
+2026-10-29 10:12:58,R05,S0 enter (506),S117
+2026-10-29 10:12:58,R05,App Timeline powershell.exe row,264.1s
+2026-10-29 10:13:01,R05,App Timeline powershell.exe row,3.5s
+2026-10-29 10:13:05,R05,run_start (ground truth),"45s CPU burn, inside_S0_segment"
+2026-10-29 10:14:00,R05,SRUM flush (aggregate written),covers 4.9h; runs R04;R05; not flagged
+2026-10-29 10:15:57,R05,run_end (ground truth),
+2026-10-29 13:24:49,R05,S0 exit (507),S117
+2026-10-29 15:38:46,R06,S0 enter (506),S121
+2026-10-29 22:23:01,R06,S0 exit (507),S121
+2026-10-29 22:23:01,R06,App Timeline powershell.exe row,443.5s
+2026-10-29 22:23:01,R06,App Timeline powershell.exe row,0.3s
+2026-10-29 22:23:05,R06,run_start (ground truth),"45s CPU burn, in_awake_gap"
+2026-10-29 22:23:30,R06,S0 enter (506),S122
+2026-10-29 22:23:50,R06,run_end (ground truth),
+2026-10-29 22:24:00,R06,App Timeline powershell.exe row,58.4s
+2026-10-29 22:24:08,R06,App Timeline powershell.exe row,8.2s
+2026-10-29 22:24:09,R06,S0 exit (507),S122
+2026-10-29 22:24:09,R06,S0 enter (506),S123
+2026-10-29 22:25:00,R06,App Timeline powershell.exe row,51.8s
+2026-10-29 22:25:00,R06,SRUM flush (aggregate written),covers 2.3h; runs R06; FLAGGED
+2026-10-30 02:18:33,R06,S0 exit (507),S123
+2026-10-29 22:24:09,R07,S0 enter (506),S123
+2026-10-30 02:18:33,R07,S0 exit (507),S123
+2026-10-30 02:18:33,R07,S0 enter (506),S124
+2026-10-30 02:18:33,R07,App Timeline powershell.exe row,800.9s
+2026-10-30 02:18:37,R07,App Timeline powershell.exe row,3.8s
+2026-10-30 02:18:38,R07,run_start (ground truth),"45s CPU burn, inside_S0_segment"
+2026-10-30 02:22:02,R07,run_end (ground truth),
+2026-10-30 02:34:55,R07,S0 exit (507),S124
+2026-10-30 02:36:00,R07,SRUM flush (aggregate written),covers 4.2h; runs R07; not flagged
+2026-10-30 02:35:29,R08,S0 enter (506),S125
+2026-10-30 10:13:34,R08,S0 exit (507),S125
+2026-10-30 10:13:34,R08,S0 enter (506),S126
+2026-10-30 10:13:34,R08,App Timeline powershell.exe row,493.0s
+2026-10-30 10:13:39,R08,run_start (ground truth),"125s CPU burn, inside_S0_segment"
+2026-10-30 10:17:36,R08,run_end (ground truth),
+2026-10-30 13:12:00,R08,SRUM flush (aggregate written),covers 5.3h; runs R08; not flagged
+2026-10-30 17:11:06,R08,S0 exit (507),S126
+2026-10-30 17:11:26,R09,S0 enter (506),S127
+2026-10-31 07:25:41,R09,S0 exit (507),S127
+2026-10-31 07:25:43,R09,App Timeline powershell.exe row,893.3s
+2026-10-31 07:25:51,R09,run_start (ground truth),"125s CPU burn, in_awake_gap"
+2026-10-31 07:26:00,R09,App Timeline powershell.exe row,16.9s
+2026-10-31 07:26:01,R09,S0 enter (506),S128
+2026-10-31 07:26:01,R09,App Timeline powershell.exe row,1.4s
+2026-10-31 07:29:30,R09,run_end (ground truth),
+2026-10-31 07:30:00,R09,SRUM flush (aggregate written),covers 5.0h; runs R09; not flagged
+2026-10-31 10:04:17,R09,S0 exit (507),S128
+2026-10-31 10:15:57,R10,S0 enter (506),S133
+2026-10-31 21:51:50,R10,S0 exit (507),S133
+2026-10-31 21:51:50,R10,App Timeline powershell.exe row,247.5s
+2026-10-31 21:51:57,R10,run_start (ground truth),"125s CPU burn, in_awake_gap"
+2026-10-31 21:52:00,R10,App Timeline powershell.exe row,9.3s
+2026-10-31 21:52:11,R10,S0 enter (506),S134
+2026-10-31 21:52:11,R10,App Timeline powershell.exe row,11.4s
+2026-10-31 21:55:20,R10,run_end (ground truth),
+2026-11-01 01:34:00,R10,SRUM flush (aggregate written),covers 4.6h; runs R10; FLAGGED
+2026-11-01 02:49:26,R10,S0 exit (507),S134
+2026-10-31 21:52:11,R11,S0 enter (506),S134
+2026-11-01 02:49:26,R11,S0 exit (507),S134
+2026-11-01 02:49:26,R11,S0 enter (506),S135
+2026-11-01 02:49:29,R11,run_start (ground truth),"30s CPU burn, inside_S0_segment"
+2026-11-01 02:50:00,R11,run_end (ground truth),
+2026-11-01 02:50:00,R11,App Timeline powershell.exe row,378.2s
+2026-11-01 02:50:35,R11,App Timeline powershell.exe row,35.9s
+2026-11-01 02:50:36,R11,S0 exit (507),S135
+2026-11-01 02:50:36,R11,S0 enter (506),S136
+2026-11-01 02:51:00,R11,App Timeline powershell.exe row,24.1s
+2026-11-01 02:51:00,R11,SRUM flush (aggregate written),covers 1.3h; runs R11; not flagged
+2026-11-01 02:51:39,R11,App Timeline powershell.exe row,39.0s
+2026-11-01 02:51:40,R11,S0 exit (507),S136
+2026-11-01 02:51:40,R11,S0 enter (506),S137
+2026-11-01 02:51:40,R11,App Timeline powershell.exe row,1.1s
+2026-11-01 06:45:59,R11,S0 exit (507),S137
+2026-11-01 06:46:18,R12,S0 enter (506),S138
+2026-11-01 10:04:43,R12,S0 exit (507),S138
+2026-11-01 10:04:43,R12,S0 enter (506),S139
+2026-11-01 10:04:43,R12,App Timeline powershell.exe row,491.5s
+2026-11-01 10:04:46,R12,run_start (ground truth),"67s CPU burn, inside_S0_segment"
+2026-11-01 10:05:53,R12,run_end (ground truth),
+2026-11-01 11:25:00,R12,SRUM flush (aggregate written),covers 5.2h; runs R12; not flagged
+2026-11-01 23:16:14,R12,S0 exit (507),S139

@@ -1,0 +1,10 @@
+feature,auc,n_attack,n_baseline,thr_at_10pct_fpr,recall_at_thr,fpr_at_thr,auc_ci95
+ps_cycles_pct,0.562,11,38,0.9,0.0,0.105,"(np.float64(0.408), np.float64(0.718))"
+ps_ctxsw_pct,0.579,11,38,0.9,0.0,0.105,"(np.float64(0.423), np.float64(0.733))"
+batch_log_cycles,0.45,11,58,12.245,0.0,0.103,"(np.float64(0.276), np.float64(0.628))"
+batch_n_proc,0.679,11,58,130.0,0.182,0.086,"(np.float64(0.533), np.float64(0.81))"
+n_novel,0.501,11,58,2.0,0.091,0.069,"(np.float64(0.339), np.float64(0.686))"
+max_z_cycles,0.701,11,58,8.039,0.0,0.103,"(np.float64(0.574), np.float64(0.82))"
+n_z_gt3,0.75,11,58,5.0,0.182,0.086,"(np.float64(0.595), np.float64(0.88))"
+max_z_bytes,0.614,11,58,19.511,0.091,0.103,"(np.float64(0.449), np.float64(0.782))"
+hours_since_prev_flush,0.303,11,58,17.253,0.0,0.103,"(np.float64(0.187), np.float64(0.429))"

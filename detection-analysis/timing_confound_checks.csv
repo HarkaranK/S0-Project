@@ -1,0 +1,7 @@
+detector,n_attack,n_baseline,auc,auc_ci95,recall_at_10pct_fpr,fpr
+"D1: gap length, only real awake gaps >= 15 s",7,8,0.58,"(np.float64(0.259), np.float64(0.889))",0.143,0.125
+D2: DRIPS transitions/h [same episode E021 only],11,20,0.559,"(np.float64(0.359), np.float64(0.766))",0.273,0.1
+D2: active residual z [same episode E021 only],11,20,0.545,"(np.float64(0.299), np.float64(0.773))",0.273,0.1
+"D2: DRIPS transitions/h [same episode, >= 600 s]",9,12,0.398,"(np.float64(0.144), np.float64(0.689))",0.111,0.167
+"D2: active residual z [same episode, >= 600 s]",9,12,0.491,"(np.float64(0.192), np.float64(0.759))",0.333,0.167
+D3: DRIPS transitions/h [baseline restricted to sessions on/after Oct 28],11,28,0.578,"(np.float64(0.386), np.float64(0.765))",0.273,0.107

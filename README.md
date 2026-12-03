@@ -51,6 +51,10 @@ Files and caveats are in [`ground-truth/`](ground-truth/README.md).
 
 It has been checked against the Python pipeline on the collected snapshot: `s0-detector\tests\Test-Parity.ps1` passes (same 23 episodes, same SRUM rows and CPU totals, native and CSV readers agree). Its results on the simulated runs are in the write-up below.
 
+## Detection analysis and triage tool
+
+[`detection-analysis/`](detection-analysis/README.md) holds the Python evaluation scripts, their result tables and the 2 Dec 2026 re-run ([`rerun-2026-12-02.md`](detection-analysis/rerun-2026-12-02.md)), which found no higher detection rate in the existing data. It also has a per-run event timeline. [`s0-triage/`](s0-triage/README.md) is a small PowerShell script that lists S0 batches needing review and writes a Suspicious Activity Log for demos.
+
 ## Results and conclusion
 
 [`docs/results-and-conclusion.md`](docs/results-and-conclusion.md) is the write-up. Short answer: SRUM batch features plus Event 506/507 timing did not reliably detect the 12 simulated runs (best single feature 18% recall at a 10% false positive rate, against the 90% target), the timing signals fell to chance once confounds were controlled, and the utility works as a lead generator, not a reliable detector.

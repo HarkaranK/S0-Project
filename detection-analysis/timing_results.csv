@@ -1,0 +1,8 @@
+detector,n_attack,n_baseline,auc,auc_ci95,recall_at_10pct_fpr,fpr
+A: wake awake-gap length (s),7,99,0.966,"(np.float64(0.926), np.float64(0.995))",1.0,0.101
+B: active-residency residual z [all sessions],11,102,0.607,"(np.float64(0.422), np.float64(0.782))",0.182,0.108
+B: active fraction [all sessions],11,102,0.471,"(np.float64(0.324), np.float64(0.615))",0.0,0.0
+B: DRIPS transitions per hour [all sessions],11,102,0.742,"(np.float64(0.548), np.float64(0.895))",0.364,0.108
+B: active-residency residual z [sessions >= 600 s],9,61,0.617,"(np.float64(0.406), np.float64(0.823))",0.333,0.098
+B: active fraction [sessions >= 600 s],9,61,0.659,"(np.float64(0.487), np.float64(0.823))",0.222,0.098
+B: DRIPS transitions per hour [sessions >= 600 s],9,61,0.812,"(np.float64(0.694), np.float64(0.912))",0.333,0.098
